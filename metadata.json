@@ -1,0 +1,6 @@
+{
+  "name": "عبدالله حلمي - بورتفوليو مطور ومصمم مواقع",
+  "description": "موقع شخصي احترافي للمطور ومصمم المواقع عبدالله حلمي لعرض الأعمال والخدمات والتواصل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

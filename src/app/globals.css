@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #F7F6F0;
+    color: #173B5D;
+    overflow-x: hidden;
+  }
+
+  html[lang="en"] body {
+    font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* Tactile Ivory Paper Texture */
+.paper-bg {
+  background-color: #F7F6F0;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 12%, rgba(255, 255, 255, 0.52) 0%, transparent 72%),
+    radial-gradient(ellipse 55% 40% at 85% 82%, rgba(235, 231, 218, 0.45) 0%, transparent 72%),
+    radial-gradient(ellipse 50% 35% at 75% 22%, rgba(239, 236, 224, 0.35) 0%, transparent 70%);
+  position: relative;
+}
+
+/* Fine ivory paper fiber grain */
+.paper-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  opacity: 0.085;
+  pointer-events: none;
+  z-index: 999;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperGrain)'/%3E%3C/svg%3E");
+}
+
+/* Clean Paper Card Surface */
+.paper-card {
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid #D8E0E3;
+  border-radius: 14px;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.paper-card:hover {
+  background: rgba(255, 255, 255, 0.86);
+  border-color: #4AB8D5;
+  transform: translateY(-2px);
+}
+
+/* Blinking pen cursor for hero typewriter */
+@keyframes penBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.pen-cursor {
+  animation: penBlink 0.75s infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F6F0;
+}
+::-webkit-scrollbar-thumb {
+  background: #4AB8D5;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #173B5D;
+}

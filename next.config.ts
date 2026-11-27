@@ -1,0 +1,28 @@
+import type { NextConfig } from "next";
+
+const appHost = (() => {
+  try {
+    if (process.env.APP_URL) {
+      return new URL(process.env.APP_URL).hostname;
+    }
+  } catch {
+    // ignore invalid URL
+  }
+  return null;
+})();
+
+const nextConfig: NextConfig = {
+  allowedDevOrigins: [
+    "*.run.app",
+    "*.europe-west1.run.app",
+    "*.us-central1.run.app",
+    "localhost",
+    "127.0.0.1",
+    ...(appHost ? [appHost] : []),
+  ],
+  images: {
+    unoptimized: true,
+  },
+};
+
+export default nextConfig;

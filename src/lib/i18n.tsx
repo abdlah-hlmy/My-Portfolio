@@ -1,0 +1,299 @@
+'use client';
+
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Faq, Project, Service, SiteSettings } from '@/types';
+
+export type Language = 'ar' | 'en';
+
+interface LanguageContextValue {
+  lang: Language;
+  setLang: (lang: Language) => void;
+  toggleLang: () => void;
+  isEn: boolean;
+}
+
+const LanguageContext = createContext<LanguageContextValue>({
+  lang: 'ar',
+  setLang: () => {},
+  toggleLang: () => {},
+  isEn: false,
+});
+
+const LANG_STORAGE_KEY = 'abdullah_portfolio_lang';
+
+export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const [lang, setLangState] = useState<Language>('ar');
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+      if (saved === 'en' || saved === 'ar') {
+        setLangState(saved);
+        document.documentElement.lang = saved;
+        document.documentElement.dir = saved === 'en' ? 'ltr' : 'rtl';
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const setLang = (next: Language) => {
+    setLangState(next);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = next;
+      document.documentElement.dir = next === 'en' ? 'ltr' : 'rtl';
+    }
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const toggleLang = () => {
+    setLang(lang === 'ar' ? 'en' : 'ar');
+  };
+
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, toggleLang, isEn: lang === 'en' }}>
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  return useContext(LanguageContext);
+}
+
+// --- Bilingual Content Dictionaries for Dynamic Seed Records ---
+
+const PROJECT_EN: Record<string, Partial<Project>> = {
+  'naqaa-cleaning': {
+    title: 'Naqaa — Cleaning Company Website in Saudi Arabia',
+    short_description: 'An interactive corporate website for a Saudi cleaning company with instant price estimation and direct WhatsApp booking.',
+    description:
+      'A comprehensive corporate web platform built for «Naqaa», a premier cleaning services brand operating in Riyadh and major Saudi cities (home cleaning, AC deep cleaning, upholstery & rugs, and post-construction handover). The site combines serene visual clarity with smart interactive tools: an instant price & time estimator, an interactive Before & After comparison slider, a tactile "wipe with your hand" dust-clearing interaction, and seamless WhatsApp booking with pre-formatted quote details.',
+    category: 'Corporate Website',
+    client_name: 'Naqaa Home Services — Saudi Arabia',
+    duration: '6 Days',
+    role: 'UI/UX Design & Full-Stack Development',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'WhatsApp API', 'Interactive Calculators'],
+    features: [
+      'Interactive instant price estimator calculating costs and duration by property type and room count',
+      'Interactive Before & After slider comparing cleaning precision across furniture, AC units, and surfaces',
+      'Tactile interactive dust-clearing experience simulating clean surfaces upon touch or mouse swipe',
+      'Streamlined quote request flow generating pre-formatted WhatsApp messages with customer and location data',
+      'Dedicated service coverage section highlighting active Riyadh districts (Al Malqa, An Narjis, Al Yasmin, Hittin, Al Arid)',
+      'Built-in service guarantees (pre-departure inspection, 24-hour follow-up, and fixed upfront pricing)',
+      'Educational homecare guide and article hub optimized for local Saudi search discovery (SEO)',
+      'Ultra-fast, mobile-first performance with earthy nature-inspired palette (#245745 and #FAF8F3)'
+    ],
+    build_process:
+      'Designed around the specific psychology of Saudi homeowners seeking trustworthy cleaning services, solving hidden pricing fears and booking friction. Built with Next.js and Tailwind CSS for instant load times, combining tranquil olive-green and warm travertine tones with direct WhatsApp quote flows that convert visitors on first contact.',
+    problem:
+      'The company struggled with traditional advertising channels and lost potential customers due to unverified pricing fears and lack of a credible digital presence reflecting service quality.',
+    solution:
+      'Engineered an interactive, trustworthy web platform featuring visual proof tools (Before/After sliders and dust wipes), upfront cost estimation, and one-tap WhatsApp booking.',
+  },
+  'laqta-gallery': {
+    title: 'Laqta — Occasion Websites & Digital Invitations',
+    short_description: 'A warm, nostalgia-rich platform for creating interactive digital invitations and memory websites for weddings, engagements, birthdays, and life milestones.',
+    description:
+      'Lakta is an intimate digital platform crafted to celebrate life’s most cherished occasions (weddings, engagements, birthdays, and baby showers). It allows hosts to design luxurious, interactive invitation websites featuring real-time RSVP management, venue location maps with calendar sync, our-story timelines, interactive photo albums, and a warm digital guestbook for heartfelt wishes that remain preserved as a timeless keepsake.',
+    category: 'Occasions & Invitations Platform',
+    client_name: 'Occasions & Memories Venture',
+    duration: '5 Days',
+    role: 'UI/UX Design & Frontend Development',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'RSVP System', 'Interactive Map', 'Audio API'],
+    features: [
+      'Tailored interactive digital invitations for weddings, engagements, birthdays, and graduations',
+      'Smart RSVP tracking system for headcount confirmations, guest notes, and WhatsApp sync',
+      '«Our Story» timeline and interactive photo album sharing engagement and milestone memories',
+      'Interactive venue map with direct directions and one-tap Google Calendar event integration',
+      'Digital guestbook capturing family wishes, prayers, and celebratory notes forever',
+      'Gentle ambient background music player setting an emotional, warm welcoming atmosphere upon arrival',
+      'Custom vanity links with privacy password protection and seamless WhatsApp invitation sharing'
+    ],
+    build_process:
+      'Crafted with the emotional conviction that an invitation is not merely a date and venue, but a feeling and a memory worth preserving. Inspired by vintage handmade paper stationery blended with modern fluid animations, Lakta was built with Next.js and Tailwind CSS for instant loading across mobile devices with an intuitive 2-second RSVP experience.',
+    problem:
+      'Traditional printed invitations are expensive, easily lost, and offer no reliable guest attendance tracking, while standard static image/video invites lack warmth, interaction, and emotional permanence.',
+    solution:
+      'Created bespoke occasion websites combining stationery elegance with digital convenience: interactive RSVP saving venue costs, live venue routing, and a cherished memory book that lives on forever.',
+  },
+  'sadad-muyassar': {
+    title: 'Sadad Muyassar — Bank Loan Payoff & Debt Settlement in Saudi Arabia',
+    short_description: 'Financial advisory platform and loan settlement portal in Saudi Arabia with trusted branding, lead capture, and advanced local SEO.',
+    description:
+      'A comprehensive financial solutions platform built for «Sadad Muyassar» (sadad-muyassar.com), specializing in bank loan payoff, credit card debt settlements, new funding acquisition, loan restructuring, and financial advisory across Saudi Arabia (Makkah, Jeddah, Riyadh, and neighboring regions). The project centered on establishing a trustworthy visual identity, crafting an authoritative financial knowledge base, and implementing an aggressive local and technical SEO strategy to rank on competitive high-intent keywords.',
+    category: 'Financial Platform & SEO',
+    client_name: 'Sadad Muyassar Financial Solutions — Saudi Arabia',
+    duration: '7 Days',
+    role: 'Full Brand & UI Design, Copywriting & Advanced SEO',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Advanced SEO & Schema.org', 'Lead Capture'],
+    features: [
+      'Comprehensive service architecture covering bank loan payoffs, credit card settlements, and debt rescheduling',
+      'Advanced Local SEO strategy with dedicated landing pages for major Saudi cities (Makkah, Jeddah, Riyadh)',
+      'Interactive financial planning checklist and step-by-step audit guide before committing to loan solutions',
+      'Rich educational hub addressing SIMAH credit reports, payment defaults, and service suspension avoidance',
+      'High-conversion UX design with direct WhatsApp consultation CTAs and frictionless contact channels',
+      'Strict client privacy protocols and upfront financial transparency outlining terms before engagement',
+      'Ultra-fast performance scoring high on Core Web Vitals with complete mobile responsiveness'
+    ],
+    build_process:
+      'Engineered to be the foremost trusted destination for individuals and business owners seeking loan repayment solutions in Saudi Arabia. We initiated an in-depth keyword and intent analysis for high-volume searches in Makkah, Jeddah, and Riyadh, structuring topical authority clusters and city-specific landing pages. Developed with Next.js and Tailwind CSS for instant load speeds, paired with empathetic, reassuring financial copy that builds immediate credibility and drives qualified inquiries.',
+    problem:
+      'The Saudi debt settlement market is heavily crowded with low-trust providers and poor content, making it difficult for legitimate services to rank organically and build user confidence.',
+    solution:
+      'Built a transparent, credible digital platform combining reassuring aesthetics, clear financial guides, and structured local SEO that propelled the site to top search rankings and drove daily advisory requests.',
+  },
+  'financial-services': {
+    title: 'Sadad Muyassar — Bank Loan Payoff & Debt Settlement in Saudi Arabia',
+    short_description: 'Financial advisory platform and loan settlement portal in Saudi Arabia with trusted branding, lead capture, and advanced local SEO.',
+    description:
+      'A comprehensive financial solutions platform built for «Sadad Muyassar» (sadad-muyassar.com), specializing in bank loan payoff, credit card debt settlements, new funding acquisition, loan restructuring, and financial advisory across Saudi Arabia (Makkah, Jeddah, Riyadh, and neighboring regions). The project centered on establishing a trustworthy visual identity, crafting an authoritative financial knowledge base, and implementing an aggressive local and technical SEO strategy to rank on competitive high-intent keywords.',
+    category: 'Financial Platform & SEO',
+    client_name: 'Sadad Muyassar Financial Solutions — Saudi Arabia',
+    duration: '7 Days',
+    role: 'Full Brand & UI Design, Copywriting & Advanced SEO',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Advanced SEO & Schema.org', 'Lead Capture'],
+    features: [
+      'Comprehensive service architecture covering bank loan payoffs, credit card settlements, and debt rescheduling',
+      'Advanced Local SEO strategy with dedicated landing pages for major Saudi cities (Makkah, Jeddah, Riyadh)',
+      'Interactive financial planning checklist and step-by-step audit guide before committing to loan solutions',
+      'Rich educational hub addressing SIMAH credit reports, payment defaults, and service suspension avoidance',
+      'High-conversion UX design with direct WhatsApp consultation CTAs and frictionless contact channels',
+      'Strict client privacy protocols and upfront financial transparency outlining terms before engagement',
+      'Ultra-fast performance scoring high on Core Web Vitals with complete mobile responsiveness'
+    ],
+    build_process:
+      'Engineered to be the foremost trusted destination for individuals and business owners seeking loan repayment solutions in Saudi Arabia. We initiated an in-depth keyword and intent analysis for high-volume searches in Makkah, Jeddah, and Riyadh, structuring topical authority clusters and city-specific landing pages. Developed with Next.js and Tailwind CSS for instant load speeds, paired with empathetic, reassuring financial copy that builds immediate credibility and drives qualified inquiries.',
+    problem:
+      'The Saudi debt settlement market is heavily crowded with low-trust providers and poor content, making it difficult for legitimate services to rank organically and build user confidence.',
+    solution:
+      'Built a transparent, credible digital platform combining reassuring aesthetics, clear financial guides, and structured local SEO that propelled the site to top search rankings and drove daily advisory requests.',
+  },
+};
+
+const SERVICE_EN: Record<string, Partial<Service>> = {
+  '1': {
+    title: 'Corporate Showcase Websites',
+    short_description: 'A website that presents your business and brings real inquiries',
+    description:
+      'We build a sharp digital presence reflecting your company identity, highlighting your services and past work to earn client trust.',
+    features: [
+      'Fully responsive across all devices',
+      'Ultra-fast page load performance',
+      'Easy content management dashboard',
+      'Search engine optimization (SEO) ready',
+    ],
+    target_audience: 'Startups and small-to-medium businesses',
+  },
+  '2': {
+    title: 'High-Converting Landing Pages',
+    short_description: 'Fast, persuasive pages built for your ad campaigns',
+    description:
+      'Focused campaign landing pages engineered to turn paid ad clicks into qualified leads and direct WhatsApp or form inquiries.',
+    features: [
+      'Conversion-centered layout & copy',
+      'Instant loading speed',
+      'Smart lead-capture forms',
+      'Ready for Google & Meta ad campaigns',
+    ],
+    target_audience: 'Ad campaigns & new product launches',
+  },
+  '3': {
+    title: 'Simple Online Stores',
+    short_description: 'Product catalog with direct WhatsApp ordering',
+    description:
+      'A lightweight, easy-to-manage online storefront to showcase products and receive orders directly on WhatsApp without checkout friction.',
+    features: [
+      'Organized product catalog & categories',
+      'Direct one-tap WhatsApp order button',
+      'Effortless product updates',
+      'Zero commission fees on sales',
+    ],
+    target_audience: 'Boutique shops & independent brands',
+  },
+  '4': {
+    title: 'Monthly Care & Updates',
+    short_description: 'Ongoing content updates, optimization & maintenance',
+    description:
+      'Continuous care for your website every month — updating content, monitoring speed and security, and keeping everything running smoothly.',
+    features: [
+      'Regular content & section updates',
+      'Speed & security health checks',
+      'Scheduled backups',
+      'Priority technical support',
+    ],
+    target_audience: 'Businesses wanting continuous peace of mind',
+  },
+};
+
+const FAQ_EN: Record<string, Partial<Faq>> = {
+  '1': {
+    question: 'How fast do you deliver?',
+    answer: 'Usually within 5 to 7 days depending on project scope.',
+  },
+  '2': {
+    question: 'Do you work with clients outside Egypt?',
+    answer: 'Yes — 100% online with clients in the Gulf and worldwide under clear agreements.',
+  },
+  '3': {
+    question: 'Do you offer monthly management?',
+    answer: 'Yes, an optional monthly plan covering content updates and technical maintenance.',
+  },
+};
+
+export function localizeProject(project: Project, lang: Language): Project {
+  if (lang === 'ar') return project;
+  const tr =
+    PROJECT_EN[project.slug] ||
+    (project.slug === 'sadad-muyassar' ? PROJECT_EN['financial-services'] : undefined) ||
+    (project.slug === 'financial-services' ? PROJECT_EN['sadad-muyassar'] : undefined) ||
+    (project.slug === 'lakta-gallery' ? PROJECT_EN['laqta-gallery'] : undefined) ||
+    (project.slug === 'laqta-gallery' ? PROJECT_EN['lakta-gallery'] : undefined);
+  if (!tr) return project;
+  return { ...project, ...tr };
+}
+
+const SERVICE_TITLE_TO_KEY: Record<string, string> = {
+  'مواقع تعريفية للشركات': '1',
+  'صفحات هبوط للحملات': '2',
+  'متاجر بسيطة': '3',
+  'إدارة وتحديث شهري': '4',
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000001': '1',
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000002': '2',
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000003': '3',
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000004': '4',
+};
+
+export function localizeService(service: Service, lang: Language): Service {
+  if (lang === 'ar') return service;
+  const mappedKey = SERVICE_TITLE_TO_KEY[service.id] || SERVICE_TITLE_TO_KEY[service.title.trim()] || service.id;
+  const tr = SERVICE_EN[mappedKey];
+  if (!tr) return service;
+  return { ...service, ...tr };
+}
+
+export function localizeFaq(faq: Faq, lang: Language): Faq {
+  if (lang === 'ar') return faq;
+  const tr = FAQ_EN[faq.id];
+  if (!tr) return faq;
+  return { ...faq, ...tr };
+}
+
+export function localizeSettings(settings: SiteSettings, lang: Language): SiteSettings {
+  if (lang === 'ar') return settings;
+  return {
+    ...settings,
+    site_name: 'Abdullah Helmy',
+    tagline: 'Web Designer & Developer',
+    availability_badge: 'Available for new projects',
+    hero_subtitle:
+      'Corporate websites, high-converting landing pages, and simple stores built with modern web tools and AI workflows so I can deliver faster.',
+    stats_support: 'Ongoing Support',
+    footer_bio:
+      'Independent developer from Egypt working with clients in Egypt, the Gulf, and worldwide — focused on websites that bring real results, not just looks.',
+  };
+}
