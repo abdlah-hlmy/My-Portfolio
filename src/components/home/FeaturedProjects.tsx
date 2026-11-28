@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react';
 import { Project } from '../../types';
@@ -21,8 +21,10 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
   onRetry,
 }) => {
   const { lang, isEn } = useLanguage();
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
-  const displayProjects = featured.length > 0 ? featured : projects.slice(0, 3);
+  const [visibleCount, setVisibleCount] = useState(3);
+  const featured = projects.filter((p) => p.featured);
+  const displayProjects = featured.length > 0 ? featured : projects;
+  const visibleProjects = displayProjects.slice(0, visibleCount);
   const DirectionalArrow = isEn ? ArrowRight : ArrowLeft;
 
   return (
@@ -86,7 +88,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {displayProjects.map((rawProject) => {
+          {visibleProjects.map((rawProject) => {
             const project = localizeProject(rawProject, lang);
             const metaItems = [
               project.category,
@@ -146,6 +148,17 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
               </Link>
             );
           })}
+        </div>
+      )}
+      {!loading && !error && displayProjects.length > visibleCount && (
+        <div className="flex justify-center mt-8">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((count) => count + 3)}
+            className="px-6 py-2.5 rounded-xl border border-[#D8E0E3] bg-white/75 text-sm font-bold text-[#173B5D] hover:border-[#35B5DC] hover:text-[#249EC4] transition-colors"
+          >
+            {isEn ? 'Show More' : 'عرض المزيد'}
+          </button>
         </div>
       )}
     </section>

@@ -8,6 +8,8 @@ import { ServicesSection } from './ServicesSection';
 import { WhyWorkWithMe } from './WhyWorkWithMe';
 import { WorkProcess } from './WorkProcess';
 import { FaqSection } from './FaqSection';
+import { SkillsSection } from './SkillsSection';
+import { CodeStorySection } from './CodeStorySection';
 import { api, initialFaqs, initialSettings } from '@/lib/supabase';
 import { Project, Service, Faq, SiteSettings } from '@/types';
 import gsap from 'gsap';
@@ -128,6 +130,7 @@ export const HomeClient: React.FC = () => {
     <div ref={pageRef} className="relative">
       <Hero settings={settings} />
       <Stats settings={settings} />
+      <SkillsSection />
       <FeaturedProjects
         projects={projects}
         loading={loadingProjects}
@@ -142,6 +145,7 @@ export const HomeClient: React.FC = () => {
       />
       <WhyWorkWithMe />
       <WorkProcess />
+      <CodeStorySection />
       <FaqSection faqs={faqs} />
     </div>
   );
