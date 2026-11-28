@@ -6,4 +6,4 @@ coverage/
 *.log
 .env*
 .next/
-!.env.example
+.env.example
