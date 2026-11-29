@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Search } from 'lucide-react';
 import { api } from '@/lib/supabase';
 import { Project } from '@/types';
@@ -160,11 +161,13 @@ export const WorkClient: React.FC = () => {
                   </div>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F0] flex items-center justify-center">
                     {project.image_url ? (
-                      <img
+                      <Image
                         src={project.image_url}
                         alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
+                        className="object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
                       />
                     ) : (
                       <span className="text-xs font-bold text-[#173B5D] px-4 text-center">

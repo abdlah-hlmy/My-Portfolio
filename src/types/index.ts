@@ -44,18 +44,6 @@ export interface Faq {
   published: boolean;
 }
 
-export interface ContactMessage {
-  id: string;
-  name: string;
-  email: string;
-  whatsapp: string;
-  project_type: string;
-  budget?: string;
-  details: string;
-  status: 'unread' | 'read' | 'replied';
-  created_at: string;
-}
-
 export interface SiteSettings {
   site_name: string;
   tagline: string;

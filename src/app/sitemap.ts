@@ -33,7 +33,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const projects = await api.getProjects({ publishedOnly: true });
+  let projects: Awaited<ReturnType<typeof api.getProjects>> = [];
+  try {
+    projects = await api.getProjects({ publishedOnly: true });
+  } catch {
+    projects = [];
+  }
   const projectRoutes: MetadataRoute.Sitemap = projects.map((project) => ({
     url: `${baseUrl}/work/${project.slug}`,
     lastModified: new Date(project.updated_at || project.created_at),

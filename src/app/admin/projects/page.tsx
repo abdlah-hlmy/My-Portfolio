@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import Image from 'next/image';
 import {
   Plus,
   Trash2,
@@ -351,12 +352,14 @@ export default function AdminProjectsPage() {
                         <span className="w-1.5 h-1.5 rounded-full bg-[#CBD5DC]" />
                         <span className="w-1.5 h-1.5 rounded-full bg-[#CBD5DC]" />
                       </div>
-                      <div className="aspect-[16/9] bg-[#F7F6F0]">
-                        <img
+                      <div className="relative aspect-[16/9] bg-[#F7F6F0]">
+                        <Image
                           src={currentProject.image_url}
                           alt="معاينة الصورة"
+                          fill
+                          sizes="384px"
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-contain"
+                          className="object-contain"
                         />
                       </div>
                     </div>
@@ -589,13 +592,15 @@ export default function AdminProjectsPage() {
             {projects.map((project) => (
               <div key={project.id} className="bg-white border border-[#D8E0E3] rounded-2xl overflow-hidden shadow-sm">
                 <div className="bg-[#EEF3F6] border-b border-[#D8E0E3]/60">
-                  <div className="aspect-[16/9] w-full bg-[#F7F6F0] flex items-center justify-center">
+                  <div className="relative aspect-[16/9] w-full bg-[#F7F6F0] flex items-center justify-center">
                     {project.image_url ? (
-                      <img
+                      <Image
                         src={project.image_url}
                         alt={project.title}
+                        fill
+                        sizes="100vw"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain"
+                        className="object-contain"
                       />
                     ) : (
                       <span className="text-xs font-bold text-[#687785]">{project.title}</span>
@@ -704,13 +709,15 @@ export default function AdminProjectsPage() {
                   {projects.map((project) => (
                     <tr key={project.id} className="hover:bg-[#F7F6F0]/50">
                       <td className="p-4 flex items-center gap-3">
-                        <div className="w-24 aspect-[16/9] rounded-lg overflow-hidden bg-[#F7F6F0] border border-[#D8E0E3] shrink-0 flex items-center justify-center">
+                        <div className="relative w-24 aspect-[16/9] rounded-lg overflow-hidden bg-[#F7F6F0] border border-[#D8E0E3] shrink-0 flex items-center justify-center">
                           {project.image_url ? (
-                            <img
+                            <Image
                               src={project.image_url}
                               alt={project.title}
+                              fill
+                              sizes="96px"
                               referrerPolicy="no-referrer"
-                              className="w-full h-full object-contain"
+                              className="object-contain"
                             />
                           ) : (
                             <span className="text-[10px] text-[#687785]">بدون صورة</span>

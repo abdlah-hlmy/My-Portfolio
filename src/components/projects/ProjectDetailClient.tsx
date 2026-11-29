@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
@@ -239,9 +240,12 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             className="block w-full bg-[#F7F6F0] cursor-zoom-in focus:outline-none"
             aria-label={isEn ? 'Open full screen preview' : 'فتح معاينة كاملة للصورة'}
           >
-            <img
+            <Image
               src={project.image_url}
               alt={project.title}
+              width={1600}
+              height={900}
+              sizes="(max-width: 1024px) 100vw, 1200px"
               referrerPolicy="no-referrer"
               className="w-full h-auto max-h-[680px] object-contain mx-auto block"
             />
@@ -518,9 +522,12 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
                 </button>
               </div>
               <div className="w-full overflow-auto rounded-xl bg-[#F7F6F0] border border-white/20 shadow-2xl">
-                <img
+                <Image
                   src={project.image_url}
                   alt={project.title}
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 1280px) 100vw, 1152px"
                   referrerPolicy="no-referrer"
                   className="w-full h-auto max-h-[82dvh] object-contain mx-auto block"
                 />

@@ -49,6 +49,10 @@ export const metadata: Metadata = {
       'بعمل مواقع للناس اللي عندها شغل حقيقي — مواقع تعريفية وصفحات هبوط ومتاجر إلكترونية بتسليم سريع وجودة عالية.',
     images: ['/og-image.png'],
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   twitter: {
     card: 'summary_large_image',
     title: 'عبدالله حلمي | مطور ومصمم مواقع ويب',
@@ -72,6 +76,11 @@ export default function RootLayout({
     url: siteUrl,
     email: 'mailto:abdlahhlmy2@gmail.com',
     telephone: '+201559189500',
+    image: `${siteUrl}/og-image.png`,
+    sameAs: [
+      'https://github.com/abdlah-hlmy',
+      'https://www.linkedin.com/in/abdlah-hlmy-640324256/',
+    ],
     areaServed: ['EG', 'SA', 'AE', 'KW', 'QA', 'OM', 'BH', 'Worldwide'],
     knowsAbout: [
       'Next.js',

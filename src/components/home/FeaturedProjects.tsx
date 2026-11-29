@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react';
 import { Project } from '../../types';
 import { HandDrawnStar, HandDrawnSectionUnderline, HandDrawnDivider } from '../ui/HandDrawn';
@@ -109,11 +110,13 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                   </div>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F0]">
                     {project.image_url ? (
-                      <img
+                      <Image
                         src={project.image_url}
                         alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
+                        className="object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-full h-full flex flex-col items-center justify-center bg-[#35B5DC]/10 text-[#35B5DC] p-4">

@@ -27,6 +27,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         canonical: `/work/${project.slug}`,
       },
       openGraph: {
+        type: 'article',
+        title: `${project.title} | عبدالله حلمي`,
+        description: project.short_description,
+        images: project.image_url ? [project.image_url] : undefined,
+      },
+      twitter: {
+        card: 'summary_large_image',
         title: `${project.title} | عبدالله حلمي`,
         description: project.short_description,
         images: project.image_url ? [project.image_url] : undefined,
@@ -49,5 +56,31 @@ export default async function ProjectDetailPage({ params }: Props) {
     initialProject = null;
   }
 
-  return <ProjectDetailClient slug={slug} initialProject={initialProject} />;
+  const jsonLd = initialProject
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: initialProject.title,
+        description: initialProject.short_description,
+        url: `${process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'https://abdullah-helmy.vercel.app'}/work/${initialProject.slug}`,
+        image: initialProject.image_url || undefined,
+        creator: {
+          '@type': 'Person',
+          name: 'عبدالله حلمي',
+          url: process.env.NEXT_PUBLIC_SITE_URL || 'https://abdullah-helmy.vercel.app',
+        },
+      }
+    : null;
+
+  return (
+    <>
+      {jsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
+      <ProjectDetailClient slug={slug} initialProject={initialProject} />
+    </>
+  );
 }

@@ -68,6 +68,28 @@ export function useLanguage() {
 // --- Bilingual Content Dictionaries for Dynamic Seed Records ---
 
 const PROJECT_EN: Record<string, Partial<Project>> = {
+  'masar-alsadad': {
+    title: 'Masar Al Sadad — Loan and Debt Settlement Platform in Saudi Arabia',
+    short_description: 'A Saudi platform helping visitors understand loan repayment, debt settlement, credit delinquency, and enforcement files.',
+    description:
+      'A financial services platform built for «Masar Al Sadad» in Saudi Arabia. The platform guides visitors through loan repayment, debt settlement, installment consolidation, credit delinquency, and enforcement requests, explaining the required documents and helping users compare the full cost and terms before taking action.',
+    category: 'Financial Platform & SEO',
+    client_name: 'Masar Al Sadad — Saudi Arabia',
+    duration: '7 Days',
+    role: 'UI/UX Design, Content Strategy & SEO',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Local SEO', 'Schema.org', 'WhatsApp Lead Capture'],
+  },
+  'sadad-qurood': {
+    title: 'Sadad & Debt Collection — Loan Settlement Platform in Saudi Arabia',
+    short_description: 'A Saudi platform explaining loan repayment, debt settlement, credit consolidation, and financial delinquency solutions.',
+    description:
+      'A financial services platform built for «Sadad & Debt Collection» in Saudi Arabia, covering early loan settlement, debt purchase, loan consolidation, new financing, mortgage financing, and delinquency resolution. The platform explains the available options clearly and helps visitors compare terms and costs before making a decision, with service and city-focused pages and educational content designed for local search.',
+    category: 'Financial Platform & SEO',
+    client_name: 'Sadad & Debt Collection — Saudi Arabia',
+    duration: '7 Days',
+    role: 'UI/UX Design, Content Strategy & SEO',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Local SEO', 'Schema.org', 'WhatsApp Lead Capture'],
+  },
   'naqaa-cleaning': {
     title: 'Naqaa — Cleaning Company Website in Saudi Arabia',
     short_description: 'An interactive corporate website for a Saudi cleaning company with instant price estimation and direct WhatsApp booking.',
@@ -176,6 +198,34 @@ const PROJECT_EN: Record<string, Partial<Project>> = {
 };
 
 const SERVICE_EN: Record<string, Partial<Service>> = {
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000005': {
+    title: 'Motion Graphics for Reels',
+    short_description: 'Short videos that capture attention and communicate your message',
+    description:
+      'We design and produce short motion graphics for Reels, ads, and social platforms, using clear visual storytelling to make every message easier to understand and more impactful from the first few seconds.',
+    features: [
+      'Script and concise visual concept',
+      'Graphic design and motion direction',
+      'Mobile-first Reels formatting',
+      'Text, graphics, and soundtrack',
+      'Platform-ready variations',
+    ],
+    target_audience: 'Businesses, brands, creators, and advertising campaigns',
+  },
+  'bbbbbbbb-bbbb-4bbb-8bbb-000000000006': {
+    title: 'Custom Web Solutions & Dashboards',
+    short_description: 'Web systems and websites built around the way you work',
+    description:
+      'We build custom web solutions around your workflow, including booking sites, management dashboards, data systems, and connected web experiences that reduce manual work and organize operations.',
+    features: [
+      'Project requirements analysis',
+      'Easy-to-use management dashboards',
+      'Custom forms and booking flows',
+      'External system and API integrations',
+      'Responsive design and expandable permissions',
+    ],
+    target_audience: 'Businesses that need a custom web system rather than a standard store',
+  },
   '1': {
     title: 'Corporate Showcase Websites',
     short_description: 'A website that presents your business and brings real inquiries',
@@ -260,7 +310,7 @@ export function localizeProject(project: Project, lang: Language): Project {
 const SERVICE_TITLE_TO_KEY: Record<string, string> = {
   'مواقع تعريفية للشركات': '1',
   'صفحات هبوط للحملات': '2',
-  'متاجر بسيطة': '3',
+  'متاجر إلكترونية': '3',
   'إدارة وتحديث شهري': '4',
   'bbbbbbbb-bbbb-4bbb-8bbb-000000000001': '1',
   'bbbbbbbb-bbbb-4bbb-8bbb-000000000002': '2',

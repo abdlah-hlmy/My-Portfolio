@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
-import { Project, Service, Faq, ContactMessage, SiteSettings } from '../types';
+import { Project, Service, Faq, SiteSettings } from '../types';
 
 const DEFAULT_SUPABASE_URL = 'https://ahljxwyrildoahkfeagb.supabase.co';
 const DEFAULT_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_W888Wpqwh9IuiKLS0mqODw_MwshyRxe';
@@ -379,40 +379,6 @@ export const api = {
   async deleteFaq(id: string): Promise<void> {
     const faqs = await this.getFaqs();
     setStorageData('faqs', faqs.filter((f) => f.id !== id));
-  },
-
-  async getMessages(): Promise<ContactMessage[]> {
-    return getStorageData('messages', []);
-  },
-
-  async saveMessage(
-    msg: Omit<ContactMessage, 'id' | 'created_at' | 'status'>
-  ): Promise<ContactMessage> {
-    const messages = await this.getMessages();
-    const newMsg: ContactMessage = {
-      ...msg,
-      id: Date.now().toString(),
-      status: 'unread',
-      created_at: new Date().toISOString()
-    };
-    setStorageData('messages', [newMsg, ...messages]);
-    return newMsg;
-  },
-
-  async updateMessageStatus(
-    id: string,
-    status: 'unread' | 'read' | 'replied'
-  ): Promise<void> {
-    const messages = await this.getMessages();
-    setStorageData(
-      'messages',
-      messages.map((m) => (m.id === id ? { ...m, status } : m))
-    );
-  },
-
-  async deleteMessage(id: string): Promise<void> {
-    const messages = await this.getMessages();
-    setStorageData('messages', messages.filter((m) => m.id !== id));
   },
 
   async getSettings(): Promise<SiteSettings> {

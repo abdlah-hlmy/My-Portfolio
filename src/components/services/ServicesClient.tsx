@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Building2, Megaphone, ShoppingBag, Wrench, CheckCircle2, ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
+import { Building2, Megaphone, ShoppingBag, Wrench, Clapperboard, LayoutDashboard, CheckCircle2, ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
 import { api, initialSettings } from '@/lib/supabase';
 import { Service, SiteSettings } from '@/types';
 import { HandDrawnStar, HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
@@ -11,7 +11,9 @@ const iconMap: Record<string, React.ElementType> = {
   Building2,
   Megaphone,
   ShoppingBag,
-  Wrench
+  Wrench,
+  Clapperboard,
+  LayoutDashboard
 };
 
 export const ServicesClient: React.FC = () => {
