@@ -524,6 +524,26 @@ export default function AdminProjectsPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-6 pt-1">
+                  <div className="flex items-center gap-2">
+                    <label className="text-sm font-bold text-[#173B5D]" htmlFor="project-display-order">
+                      ترتيب الظهور
+                    </label>
+                    <input
+                      id="project-display-order"
+                      type="number"
+                      min="1"
+                      step="1"
+                      value={currentProject.display_order ?? 1}
+                      onChange={(e) =>
+                        setCurrentProject({
+                          ...currentProject,
+                          display_order: Math.max(1, Number(e.target.value) || 1),
+                        })
+                      }
+                      className="w-20 px-3 py-2 bg-white border border-[#D8E0E3] rounded-xl text-sm text-[#173B5D] text-center focus:outline-none focus:border-[#35B5DC]"
+                    />
+                  </div>
+
                   <label className="flex items-center gap-2.5 cursor-pointer">
                     <input
                       type="checkbox"

@@ -48,19 +48,19 @@ export const Footer: React.FC = () => {
           </p>
 
           <nav className="flex flex-wrap items-center justify-center gap-5 mt-5 text-xs sm:text-sm font-medium text-[#687785]">
-            <Link href="/" className="hover:text-[#173B5D] transition-colors">
+            <Link href={`/${lang}`} className="hover:text-[#173B5D] transition-colors">
               {isEn ? 'Home' : 'الرئيسية'}
             </Link>
             <span aria-hidden="true">·</span>
-            <Link href="/work" className="hover:text-[#173B5D] transition-colors">
+            <Link href={`/${lang}/work`} className="hover:text-[#173B5D] transition-colors">
               {isEn ? 'Work' : 'شغلي'}
             </Link>
             <span aria-hidden="true">·</span>
-            <Link href="/services" className="hover:text-[#173B5D] transition-colors">
+            <Link href={`/${lang}/services`} className="hover:text-[#173B5D] transition-colors">
               {isEn ? 'Services' : 'خدماتي'}
             </Link>
             <span aria-hidden="true">·</span>
-            <Link href="/contact" className="hover:text-[#173B5D] transition-colors">
+            <Link href={`/${lang}/contact`} className="hover:text-[#173B5D] transition-colors">
               {isEn ? 'Contact' : 'تواصل'}
             </Link>
           </nav>
@@ -117,7 +117,7 @@ export const Footer: React.FC = () => {
 
           <div>
             <Link
-              href="/contact"
+              href={`/${lang}/contact`}
               className="text-xs sm:text-sm text-white/85 hover:text-[#4AB8D5] underline underline-offset-4 transition-colors"
             >
               {isEn ? 'Or send me an email' : 'أو ابعتلي إيميل'}

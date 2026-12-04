@@ -26,6 +26,7 @@ import { api, initialSettings } from '@/lib/supabase';
 import { Project, SiteSettings } from '@/types';
 import { HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { localizeProject, useLanguage } from '@/lib/i18n';
+import { PageLoading } from '@/components/ui/PageLoading';
 
 interface ProjectDetailClientProps {
   slug: string;
@@ -43,6 +44,8 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   const [loading, setLoading] = useState(!initialProject);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [mainImageLoaded, setMainImageLoaded] = useState(false);
+  const [mainImageFailed, setMainImageFailed] = useState(false);
 
   useEffect(() => {
     const load = async () => {
@@ -71,6 +74,11 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   }, []);
 
   useEffect(() => {
+    setMainImageLoaded(false);
+    setMainImageFailed(false);
+  }, [slug, rawProject?.image_url]);
+
+  useEffect(() => {
     if (!lightboxOpen) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxOpen(false);
@@ -83,11 +91,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
   const whatsappClean = (settings?.whatsapp_number || '+201559189500').replace(/[^0-9]/g, '');
 
   if (loading) {
-    return (
-      <div className="min-h-[70vh] flex items-center justify-center">
-        <div className="w-12 h-12 border-4 border-[#35B5DC] border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
+    return <PageLoading project />;
   }
 
   if (!rawProject) {
@@ -102,7 +106,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
             : 'عذراً، لم نتمكن من العثور على المشروع المطلوب.'}
         </p>
         <Link
-          href="/work"
+          href={`/${lang}/work`}
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#173B5D] text-white font-medium hover:bg-[#35B5DC]"
         >
           <BackArrow size={18} />
@@ -135,7 +139,7 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
     <article className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-12 pb-24 text-start">
       {/* Back button */}
       <button
-        onClick={() => router.push('/work')}
+        onClick={() => router.push(`/${lang}/work`)}
         className="inline-flex items-center gap-2 text-[#687785] hover:text-[#173B5D] font-medium mb-6 sm:mb-8 transition-colors text-sm"
       >
         <BackArrow size={18} />
@@ -233,21 +237,32 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
           </button>
         </div>
 
-        {project.image_url ? (
+        {project.image_url && !mainImageFailed ? (
           <button
             type="button"
             onClick={() => setLightboxOpen(true)}
-            className="block w-full bg-[#F7F6F0] cursor-zoom-in focus:outline-none"
+            className="relative block w-full min-h-[220px] sm:min-h-[360px] bg-[#F7F6F0] cursor-zoom-in focus:outline-none"
             aria-label={isEn ? 'Open full screen preview' : 'فتح معاينة كاملة للصورة'}
           >
+            {!mainImageLoaded && (
+              <div
+                className="absolute inset-0 z-10 animate-pulse bg-[#E8EDEF]"
+                aria-hidden="true"
+              />
+            )}
             <Image
               src={project.image_url}
               alt={project.title}
               width={1600}
               height={900}
               sizes="(max-width: 1024px) 100vw, 1200px"
+              priority
               referrerPolicy="no-referrer"
-              className="w-full h-auto max-h-[680px] object-contain mx-auto block"
+              onLoad={() => setMainImageLoaded(true)}
+              onError={() => setMainImageFailed(true)}
+              className={`relative z-0 w-full h-auto max-h-[680px] object-contain mx-auto block transition-opacity duration-300 ${
+                mainImageLoaded ? 'opacity-100' : 'opacity-0'
+              }`}
             />
           </button>
         ) : (

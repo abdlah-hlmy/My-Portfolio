@@ -2,12 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Search } from 'lucide-react';
 import { api } from '@/lib/supabase';
 import { Project } from '@/types';
 import { HandDrawnStar, HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { localizeProject, useLanguage } from '@/lib/i18n';
+import { ProjectCardImage } from '@/components/projects/ProjectCardImage';
 
 export const WorkClient: React.FC = () => {
   const { lang, isEn } = useLanguage();
@@ -134,7 +134,7 @@ export const WorkClient: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project) => {
+          {filtered.map((project, index) => {
             const metaItems = [
               project.category,
               ...(project.technologies || []).filter((t) => t !== project.category).slice(0, 2),
@@ -142,7 +142,7 @@ export const WorkClient: React.FC = () => {
             return (
               <Link
                 key={project.id}
-                href={`/work/${project.slug}`}
+                href={`/${lang}/work/${project.slug}`}
                 className="paper-card overflow-hidden flex flex-col group text-start hover:border-[#4AB8D5]/75 transition-all"
               >
                 {/* Desktop Screen Frame (16:9, zero cropping) */}
@@ -160,20 +160,11 @@ export const WorkClient: React.FC = () => {
                     )}
                   </div>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F0] flex items-center justify-center">
-                    {project.image_url ? (
-                      <Image
-                        src={project.image_url}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        referrerPolicy="no-referrer"
-                        className="object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
-                      />
-                    ) : (
-                      <span className="text-xs font-bold text-[#173B5D] px-4 text-center">
-                        {project.title}
-                      </span>
-                    )}
+                    <ProjectCardImage
+                      src={project.image_url}
+                      alt={project.title}
+                      priority={index < 3}
+                    />
                   </div>
                 </div>
 

@@ -5,11 +5,11 @@ import { api } from '@/lib/supabase';
 export const dynamic = 'force-dynamic';
 
 type Props = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ locale: 'ar' | 'en'; slug: string }>;
 };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   try {
     const project = await api.getProjectBySlug(slug);
 
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: project.title,
       description: project.short_description,
       alternates: {
-        canonical: `/work/${project.slug}`,
+        canonical: `/${locale}/work/${project.slug}`,
       },
       openGraph: {
         type: 'article',
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   let initialProject = null;
   try {
     initialProject = await api.getProjectBySlug(slug);
@@ -62,7 +62,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         '@type': 'CreativeWork',
         name: initialProject.title,
         description: initialProject.short_description,
-        url: `${process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'https://abdullah-helmy.vercel.app'}/work/${initialProject.slug}`,
+        url: `${process.env.NEXT_PUBLIC_SITE_URL || process.env.APP_URL || 'https://abdullah-helmy.vercel.app'}/${locale}/work/${initialProject.slug}`,
         image: initialProject.image_url || undefined,
         creator: {
           '@type': 'Person',

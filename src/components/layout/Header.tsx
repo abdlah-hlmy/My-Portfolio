@@ -23,10 +23,11 @@ export const Header: React.FC = () => {
   }, []);
 
   const navLinks = [
-    { name: isEn ? 'Work' : 'شغلي', path: '/work' },
-    { name: isEn ? 'Services' : 'خدماتي', path: '/services' },
-    { name: isEn ? 'Contact' : 'تواصل', path: '/contact' },
+    { name: isEn ? 'Work' : 'شغلي', path: `/${lang}/work` },
+    { name: isEn ? 'Services' : 'خدماتي', path: `/${lang}/services` },
+    { name: isEn ? 'Contact' : 'تواصل', path: `/${lang}/contact` },
   ];
+  const cleanPathname = pathname?.replace(/^\/(ar|en)(?=\/|$)/, '') || '/';
 
   return (
     <header
@@ -38,7 +39,7 @@ export const Header: React.FC = () => {
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
         {/* Start: Brand Name + Hand-drawn underline */}
-        <Link href="/" className="group inline-flex flex-col items-start whitespace-nowrap shrink-0">
+        <Link href={`/${lang}`} className="group inline-flex flex-col items-start whitespace-nowrap shrink-0">
           <span className="text-xl sm:text-2xl font-extrabold text-[#173B5D] group-hover:text-[#35B5DC] transition-colors">
             {isEn ? 'Abdullah Helmy' : 'عبدالله حلمي'}
           </span>
@@ -50,7 +51,8 @@ export const Header: React.FC = () => {
           <nav className="flex items-center gap-8">
             {navLinks.map((link) => {
               const isActive =
-                pathname === link.path || (link.path === '/work' && pathname?.startsWith('/work/'));
+                cleanPathname === link.path.replace(/^\/(ar|en)/, '') ||
+                (link.path === `/${lang}/work` && cleanPathname.startsWith('/work/'));
               return (
                 <Link
                   key={link.path}
@@ -114,10 +116,10 @@ export const Header: React.FC = () => {
       {isOpen && (
         <div className="sm:hidden absolute top-full left-0 w-full bg-[#F7F6F0]/95 backdrop-blur-md border-b border-[#D8E0E3] shadow-sm py-4 px-6 flex flex-col gap-3">
           <Link
-            href="/"
+            href={`/${lang}`}
             onClick={() => setIsOpen(false)}
             className={`text-base font-medium py-2 border-b border-[#D8E0E3]/50 ${
-              pathname === '/' ? 'text-[#35B5DC] font-bold' : 'text-[#173B5D]'
+              cleanPathname === '/' ? 'text-[#35B5DC] font-bold' : 'text-[#173B5D]'
             }`}
           >
             {isEn ? 'Home' : 'الرئيسية'}

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { useLocale } from 'next-intl';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { Faq, Project, Service, SiteSettings } from '@/types';
 
 export type Language = 'ar' | 'en';
@@ -10,6 +12,7 @@ interface LanguageContextValue {
   setLang: (lang: Language) => void;
   toggleLang: () => void;
   isEn: boolean;
+  isChangingLanguage: boolean;
 }
 
 const LanguageContext = createContext<LanguageContextValue>({
@@ -17,37 +20,45 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLang: () => {},
   toggleLang: () => {},
   isEn: false,
+  isChangingLanguage: false,
 });
 
 const LANG_STORAGE_KEY = 'abdullah_portfolio_lang';
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Language>('ar');
+export function LanguageProvider({
+  children,
+  initialLang = 'ar',
+}: {
+  children: React.ReactNode;
+  initialLang?: Language;
+}) {
+  const intlLocale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const [isChangingLanguage, setIsChangingLanguage] = useState(false);
+
+  const lang: Language =
+    intlLocale === 'en' || intlLocale === 'ar' ? intlLocale : initialLang;
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
-      if (saved === 'en' || saved === 'ar') {
-        setLangState(saved);
-        document.documentElement.lang = saved;
-        document.documentElement.dir = saved === 'en' ? 'ltr' : 'rtl';
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  }, [lang]);
 
   const setLang = (next: Language) => {
-    setLangState(next);
-    if (typeof document !== 'undefined') {
-      document.documentElement.lang = next;
-      document.documentElement.dir = next === 'en' ? 'ltr' : 'rtl';
-    }
+    if (next === lang) return;
+
+    setIsChangingLanguage(true);
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === 'en' ? 'ltr' : 'rtl';
+
     try {
       window.localStorage.setItem(LANG_STORAGE_KEY, next);
     } catch {
       // ignore storage errors
     }
+
+    router.replace(pathname || '/', { locale: next });
   };
 
   const toggleLang = () => {
@@ -55,8 +66,25 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, isEn: lang === 'en' }}>
+    <LanguageContext.Provider
+      value={{ lang, setLang, toggleLang, isEn: lang === 'en', isChangingLanguage }}
+    >
       {children}
+      {isChangingLanguage && (
+        <div
+          className="fixed inset-0 z-[9998] flex items-center justify-center bg-[#F7F6F0]/92 backdrop-blur-sm"
+          role="status"
+          aria-live="polite"
+          aria-label={lang === 'en' ? 'Loading Arabic page' : 'Loading English page'}
+        >
+          <div className="flex flex-col items-center gap-3 text-[#173B5D]">
+            <span className="w-10 h-10 rounded-full border-4 border-[#35B5DC]/25 border-t-[#35B5DC] animate-spin" />
+            <span className="text-sm font-bold">
+              {lang === 'en' ? 'جارٍ تحميل العربية...' : 'Loading English...'}
+            </span>
+          </div>
+        </div>
+      )}
     </LanguageContext.Provider>
   );
 }
@@ -89,6 +117,34 @@ const PROJECT_EN: Record<string, Partial<Project>> = {
     duration: '7 Days',
     role: 'UI/UX Design, Content Strategy & SEO',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Local SEO', 'Schema.org', 'WhatsApp Lead Capture'],
+  },
+  'sana-clinics': {
+    title: 'Sana Medical Complex — Integrated Care Under One Roof',
+    short_description: 'A bilingual medical website introducing dental and dermatology clinics and making appointment booking simple.',
+    description:
+      'A website for Sana Medical Complex in Riyadh, designed to help visitors explore dental and dermatology care without getting lost in medical details. The experience brings clinic, specialist, service, and booking information together, with dedicated pages for general and cosmetic dentistry, dental implants, orthodontics, and dermatology. Arabic and English versions each follow the appropriate reading direction and browsing experience.',
+    category: 'Healthcare Website',
+    client_name: 'Sana Medical Complex — Riyadh',
+    duration: 'Not specified',
+    role: 'UI/UX Design & Website Development',
+    technologies: ['Next.js', 'React', 'Vercel', 'Arabic & English', 'RTL & LTR', 'Responsive Design', 'Interactive UI'],
+    features: [
+      'Arabic and English experiences with right-to-left and left-to-right layout support',
+      'Dedicated pages for general and cosmetic dentistry, dental implants, orthodontics, and dermatology',
+      'Clear information about specialists, services, and appointment booking',
+      'An interactive dental implant journey, with treatment components assembling visually as visitors scroll',
+      'Before-and-after comparisons across implant, orthodontic, and dermatology pages',
+      'Interactive guides that help visitors explore common concerns and treatment options',
+      'Orthodontic treatment selection and a quick dental implant options guide',
+      'Appointment and consultation forms with direct WhatsApp contact',
+      'A calm, responsive design that keeps clinic information easy to browse on mobile',
+    ],
+    build_process:
+      'We started with a simple goal: help visitors understand the clinics and know what to do next, without pressure or exaggerated medical promises. Information is organized into dedicated specialty pages, with clear explanations of treatments, visits, and booking. Built with Next.js and React and deployed on Vercel, the bilingual experience respects each language’s reading direction. Interactive before-and-after comparisons, quick selection guides, and scroll-based treatment visuals make complex information easier to follow.',
+    problem:
+      'Medical information can feel scattered, and visitors may not know where to start or which clinic fits their needs. Putting every specialty on one page also makes it harder to find details about treatments, specialists, and appointments.',
+    solution:
+      'We brought the clinics together in one digital home, with a clear page for each specialty and useful information about the medical team, treatment steps, and booking. Visual interactions make options and processes easier to understand, while the Arabic and English versions serve a wider range of visitors.',
   },
   'naqaa-cleaning': {
     title: 'Naqaa — Cleaning Company Website in Saudi Arabia',

@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { ArrowLeft, ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Project } from '../../types';
 import { HandDrawnStar, HandDrawnSectionUnderline, HandDrawnDivider } from '../ui/HandDrawn';
 import { localizeProject, useLanguage } from '@/lib/i18n';
+import { ProjectCardImage } from '@/components/projects/ProjectCardImage';
 
 interface FeaturedProjectsProps {
   projects: Project[];
@@ -45,7 +45,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
         </div>
 
         <Link
-          href="/work"
+          href={`/${lang}/work`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-[#687785] hover:text-[#173B5D] transition-colors whitespace-nowrap shrink-0"
         >
           <span>{isEn ? 'All Work' : 'كل الأعمال'}</span>
@@ -89,7 +89,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {visibleProjects.map((rawProject) => {
+          {visibleProjects.map((rawProject, index) => {
             const project = localizeProject(rawProject, lang);
             const metaItems = [
               project.category,
@@ -98,7 +98,7 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
             return (
               <Link
                 key={project.id}
-                href={`/work/${project.slug}`}
+                href={`/${lang}/work/${project.slug}`}
                 className="paper-card overflow-hidden flex flex-col group text-start hover:border-[#4AB8D5]/75 transition-all"
               >
                 {/* Desktop Screen Frame (16:9, zero cropping) */}
@@ -109,21 +109,11 @@ export const FeaturedProjects: React.FC<FeaturedProjectsProps> = ({
                     <span className="w-2 h-2 rounded-full bg-[#CBD5DC]" />
                   </div>
                   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F7F6F0]">
-                    {project.image_url ? (
-                      <Image
-                        src={project.image_url}
-                        alt={project.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        referrerPolicy="no-referrer"
-                        className="object-contain object-center group-hover:scale-[1.015] transition-transform duration-300"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-[#35B5DC]/10 text-[#35B5DC] p-4">
-                        <ImageIcon size={28} />
-                        <span className="text-xs font-bold mt-2 text-[#173B5D]">{project.title}</span>
-                      </div>
-                    )}
+                    <ProjectCardImage
+                      src={project.image_url}
+                      alt={project.title}
+                      priority={index === 0}
+                    />
                   </div>
                 </div>
 

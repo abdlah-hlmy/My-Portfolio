@@ -248,7 +248,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
           {/* Start-aligned CTAs + Curved Hand-Drawn Dashed Arrow */}
           <div className="hero-anim relative flex flex-wrap items-center gap-6 pt-2">
             <Link
-              href="/work"
+              href={`/${lang}/work`}
               className="inline-flex items-center justify-center px-8 py-3 rounded-xl bg-[#173B5D] text-white font-bold text-[15px] hover:bg-[#23527F] transition-colors shadow-sm whitespace-nowrap shrink-0"
             >
               {isEn ? 'View My Work' : 'شوف شغلي'}
