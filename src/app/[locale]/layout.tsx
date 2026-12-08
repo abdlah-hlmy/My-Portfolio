@@ -92,7 +92,7 @@ export default async function LocaleLayout({ children, params }: Props) {
     image: `${siteUrl}/og-image.png`,
     sameAs: [
       'https://github.com/abdlah-hlmy',
-      'https://www.linkedin.com/in/abdlah-hlmy-640324256/',
+      'https://www.linkedin.com/in/abdullah-helmy-640324256',
     ],
     areaServed: ['EG', 'SA', 'AE', 'KW', 'QA', 'OM', 'BH', 'Worldwide'],
     knowsAbout: [
