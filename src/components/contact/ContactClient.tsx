@@ -327,7 +327,7 @@ export const ContactClient: React.FC = () => {
                       LinkedIn
                     </span>
                     <span className="text-xs font-bold text-[#173B5D] truncate block" dir="ltr">
-                      linkedin.com/in/abdlah-hlmy
+                      linkedin.com/in/abdullah-helmy
                     </span>
                   </div>
                 </a>
