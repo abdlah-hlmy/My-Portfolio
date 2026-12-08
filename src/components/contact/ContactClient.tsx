@@ -150,7 +150,7 @@ export const ContactClient: React.FC = () => {
   const whatsappClean = displayWhatsapp.replace(/[^0-9]/g, '');
   const displayEmail = settings?.email || 'abdlahhlmy2@gmail.com';
   const githubUrl = settings?.github_url || 'https://github.com/abdlah-hlmy';
-  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdlah-hlmy-640324256/';
+  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdullah-helmy-640324256';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
