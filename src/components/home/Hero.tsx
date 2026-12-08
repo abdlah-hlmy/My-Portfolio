@@ -147,7 +147,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
   const localized = settings ? localizeSettings(settings, lang) : undefined;
   const whatsappClean = (settings?.whatsapp_number || '+201559189500').replace(/[^0-9]/g, '');
   const githubUrl = settings?.github_url || 'https://github.com/abdlah-hlmy';
-  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdlah-hlmy-640324256/';
+  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdullah-helmy-640324256';
 
   const visibleLine1 = chars1.slice(0, typedCount).join('');
   const remainingAfter1 = Math.max(0, typedCount - chars1.length);
