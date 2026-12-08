@@ -55,7 +55,7 @@ export const initialSettings: SiteSettings = {
   whatsapp_number: '+201559189500',
   email: 'abdlahhlmy2@gmail.com',
   github_url: 'https://github.com/abdlah-hlmy',
-  linkedin_url: 'https://www.linkedin.com/in/abdullah-helmy-640324256/',
+  linkedin_url: 'https://www.linkedin.com/in/abdullah-helmy-640324256',
   stats_projects: '+10',
   stats_sectors: '4',
   stats_delivery: '7',
