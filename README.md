@@ -32,4 +32,4 @@ This is the code behind my portfolio. It's built with Next.js 16, Tailwind 4, GS
 ## Talk to me
 Got an idea? Tell me about it and we'll find where to start.
 - WhatsApp: +201559189500
-- LinkedIn: https://www.linkedin.com/in/abdlah-hlmy-640324256/
+- LinkedIn: https://www.linkedin.com/in/abdullah-helmy-640324256/
