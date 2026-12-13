@@ -79,10 +79,50 @@ export const HomeClient: React.FC = () => {
 
   useEffect(() => {
     if (!pageRef.current) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
+      const sections = pageRef.current?.querySelectorAll<HTMLElement>('section:not(:first-child)');
+      sections?.forEach((section) => {
+        gsap.fromTo(
+          section,
+          { autoAlpha: 0, y: 24 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.7,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity,visibility',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 88%',
+              once: true
+            }
+          }
+        );
+
+        section.querySelectorAll<HTMLElement>('.paper-card').forEach((card) => {
+          gsap.fromTo(
+            card,
+            { autoAlpha: 0, y: 18 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.55,
+              ease: 'power2.out',
+              clearProps: 'transform,opacity,visibility',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 92%',
+                once: true
+              }
+            }
+          );
+        });
+      });
+
       const strokes = gsap.utils.toArray<SVGGeometryElement>('.draw-stroke');
       strokes.forEach((stroke) => {
         if (typeof stroke.getTotalLength === 'function') {

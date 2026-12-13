@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Github, Linkedin } from 'lucide-react';
+import { FileText, Github, Linkedin } from 'lucide-react';
 import {
   HandDrawnAvailabilityBadge,
   HandDrawnWavyUnderline,
@@ -39,6 +39,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
   const arrowRef = useRef<HTMLDivElement>(null);
   const underlineRef = useRef<HTMLSpanElement>(null);
   const [typedCount, setTypedCount] = useState<number>(0);
+  const [showFloatingCV, setShowFloatingCV] = useState(false);
 
   const lines = HEADLINES[lang];
   const chars1 = Array.from(lines.line1);
@@ -126,6 +127,15 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowFloatingCV(window.scrollY > 280);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   // Animate wavy underline draw-in as soon as typing finishes
   useEffect(() => {
     if (!isTypingDone || !underlineRef.current) return;
@@ -148,6 +158,7 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
   const whatsappClean = (settings?.whatsapp_number || '+201559189500').replace(/[^0-9]/g, '');
   const githubUrl = settings?.github_url || 'https://github.com/abdlah-hlmy';
   const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdullah-helmy-640324256';
+  const cvUrl = `/${lang}/cv`;
 
   const visibleLine1 = chars1.slice(0, typedCount).join('');
   const remainingAfter1 = Math.max(0, typedCount - chars1.length);
@@ -159,10 +170,11 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
     typedCount < chars1.length ? 1 : typedCount < chars1.length + chars2.length ? 2 : 3;
 
   return (
-    <section
-      ref={heroRef}
-      className="relative pt-6 pb-14 px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto z-10"
-    >
+    <>
+      <section
+        ref={heroRef}
+        className="relative pt-6 pb-14 px-5 sm:px-8 lg:px-12 max-w-6xl mx-auto z-10"
+      >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
         {/* Primary Column (7 cols): Start-Aligned Hero Content (Right in AR, Left in EN) */}
         <div className="lg:col-span-7 flex flex-col items-start text-start space-y-6 relative">
@@ -254,6 +266,14 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
               {isEn ? 'View My Work' : 'شوف شغلي'}
             </Link>
 
+            <Link
+              href={cvUrl}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[#35B5DC] bg-white/80 text-[#173B5D] font-bold text-[15px] hover:bg-[#35B5DC]/10 transition-colors whitespace-nowrap shrink-0"
+            >
+              <FileText size={18} aria-hidden="true" />
+              <span>{isEn ? 'View CV' : 'عرض الـ CV'}</span>
+            </Link>
+
             <a
               href={`https://wa.me/${whatsappClean}`}
               target="_blank"
@@ -336,6 +356,18 @@ export const Hero: React.FC<HeroProps> = ({ settings }) => {
           </div>
         </div>
       </div>
-    </section>
+
+      </section>
+
+      {showFloatingCV && (
+        <Link
+          href={cvUrl}
+          className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] max-w-[94vw] inline-flex items-center gap-1.5 px-5 py-3 rounded-full bg-[#173B5D] text-white font-bold text-sm shadow-lg border border-[#4AB8D5]/75 whitespace-nowrap"
+        >
+          <FileText size={16} aria-hidden="true" />
+          <span>{isEn ? 'View CV' : 'عرض الـ CV'}</span>
+        </Link>
+      )}
+    </>
   );
 };
