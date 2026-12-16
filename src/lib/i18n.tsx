@@ -146,6 +146,38 @@ const PROJECT_EN: Record<string, Partial<Project>> = {
     solution:
       'We brought the clinics together in one digital home, with a clear page for each specialty and useful information about the medical team, treatment steps, and booking. Visual interactions make options and processes easier to understand, while the Arabic and English versions serve a wider range of visitors.',
   },
+  'selune-parfum': {
+    title: 'SÉLUNE — An Interactive Luxury Perfume Store',
+    short_description: 'A luxury perfume store where visitors can explore each bottle, discover its notes, and check its price through an interactive experience.',
+    description:
+      'The SÉLUNE perfume store was designed to let visitors explore the fragrances rather than simply browse static product photos. Its hero presents the bottles along a curved arc, with the selected fragrance taking center stage. Visitors can move through the collection by dragging, using arrows, or selecting dots; the fragrance name, notes, price, and background color update together. The experience continues with sections for the collection, fragrance notes and composition, a gallery, the atelier and its production process, followed by a searchable and filterable shop, detailed product pages, favorites, a cart, and checkout.',
+    category: 'E-commerce Perfume Store',
+    client_name: 'SÉLUNE — Maison de Parfum',
+    duration: '8 Days',
+    role: 'UX Design & E-commerce Development',
+    technologies: ['Next.js', 'React', 'TypeScript', 'Vercel', 'next/image', 'Responsive Design', 'Interactive UI'],
+    features: [
+      'A curved bottle carousel that highlights the centered fragrance while surrounding bottles appear smaller and angled',
+      'Drag navigation with smooth momentum, plus a direct link to the selected fragrance page',
+      'Synchronized updates to the fragrance name, notes, price, counter, and background color',
+      'A curated collection with each card showing the fragrance family, notes, and price',
+      'An interactive three-stage fragrance-notes section, with a distinct bottle for each stage and scroll or dot navigation',
+      'A fragrance composition section showing ingredient intensity, longevity, and sillage',
+      'A fragrance gallery filterable by family, plus an atelier section introducing the perfume-making process',
+      'A shop with fragrance-family filters, search, and sorting, using dropdowns styled to match the site',
+      'Detailed fragrance pages with size and quantity selection, notes, composition, usage guidance, reviews, and similar fragrances',
+      'A product-image animation that carries the selected fragrance into the cart and updates its item count',
+      'Favorites, a shopping cart, and checkout, with an order summary beside the form on larger screens and below the products on mobile',
+      'A full-screen navigation menu with search, responsive layouts, and natural scrolling that remains uninterrupted at the hero',
+      'Responsive image sizing and lazy loading to help the experience load quickly'
+    ],
+    build_process:
+      'We started with the idea of letting visitors explore the fragrances for themselves. The hero was shaped into a curved arc that places the selected bottle at the center, with each fragrance distinguished by its color, cap, and label. We then arranged the sections to follow the visitor’s journey: collection, notes, composition, gallery, atelier, shop, product pages, cart, and checkout. Built with Next.js, React, and TypeScript, the store uses purposeful interactions such as drag-based bottle navigation, changing visuals as visitors explore fragrance notes, and an animation that carries a product into the cart. Motion was kept light and scrolling natural on mobile.',
+    problem:
+      'Showing only a fragrance photo and price does not always help visitors understand how scents differ or learn about their notes and composition before choosing. On some websites, extensive animation can also make mobile browsing feel slow or interfere with scrolling.',
+    solution:
+      'We made the interface itself a way to discover the fragrances: visitors can move between bottles and see each name, notes, and price update in context, then explore the notes, composition, longevity, and sillage on the product page. Lightweight motion and responsive images help keep the experience clear and smooth on both mobile and desktop.',
+  },
   'naqaa-cleaning': {
     title: 'Naqaa — Cleaning Company Website in Saudi Arabia',
     short_description: 'An interactive corporate website for a Saudi cleaning company with instant price estimation and direct WhatsApp booking.',
