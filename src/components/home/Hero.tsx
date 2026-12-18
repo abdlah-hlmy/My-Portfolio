@@ -39,7 +39,7 @@ const COPY = {
   },
   en: {
     line1: "I'm Abdullah, I build websites",
-    line2: 'that reflect your brand',
+    line2: 'that reflect your work',
     line3: 'and make visitors reach out.',
     subtitle:
       'Corporate websites, landing pages, and online stores, custom designed, fast on mobile, and built to be found on Google. With you from idea to delivery.',
