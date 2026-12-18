@@ -1,59 +1,87 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ProjectDetailClient } from '@/components/projects/ProjectDetailClient';
-import { api } from '@/lib/supabase';
-
-export const dynamic = 'force-dynamic';
+import { api, initialSettings } from '@/lib/supabase';
+import { getProjectMetadata } from '@/lib/project-metadata';
+import { Project } from '@/types';
 
 type Props = {
   params: Promise<{ locale: 'ar' | 'en'; slug: string }>;
 };
 
+export const revalidate = 60;
+
+const locales = ['ar', 'en'] as const;
+
+function languageAlternates(slug: string) {
+  return {
+    ar: `/ar/work/${slug}`,
+    en: `/en/work/${slug}`,
+  };
+}
+
+export async function generateStaticParams() {
+  const projects = await api.getProjects({ publishedOnly: true });
+
+  return locales.flatMap((locale) =>
+    projects.map((project) => ({ locale, slug: project.slug }))
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  try {
-    const project = await api.getProjectBySlug(slug);
+  const project = await api.getProjectBySlug(slug);
 
-    if (!project) {
-      return {
-        title: 'تفاصيل المشروع',
-        description: 'استعراض تفاصيل المشروع في معرض أعمال عبدالله حلمي.',
-      };
-    }
-
+  if (!project || !project.published) {
     return {
-      title: project.title,
-      description: project.short_description,
+      title: locale === 'en' ? 'Project details' : 'تفاصيل المشروع',
+      description:
+        locale === 'en'
+          ? 'Explore this project in Abdullah Helmy’s portfolio.'
+          : 'استعراض تفاصيل المشروع في معرض أعمال عبدالله حلمي.',
       alternates: {
-        canonical: `/${locale}/work/${project.slug}`,
+        canonical: `/${locale}/work/${slug}`,
+        languages: languageAlternates(slug),
       },
-      openGraph: {
-        type: 'article',
-        title: `${project.title} | عبدالله حلمي`,
-        description: project.short_description,
-        images: project.image_url ? [project.image_url] : undefined,
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: `${project.title} | عبدالله حلمي`,
-        description: project.short_description,
-        images: project.image_url ? [project.image_url] : undefined,
-      },
-    };
-  } catch {
-    return {
-      title: 'تفاصيل المشروع',
-      description: 'استعراض تفاصيل المشروع في معرض أعمال عبدالله حلمي.',
     };
   }
+
+  const description =
+    getProjectMetadata(project, locale).short_description ||
+    (locale === 'en'
+      ? 'Explore this project in Abdullah Helmy’s portfolio.'
+      : 'استعراض تفاصيل المشروع في معرض أعمال عبدالله حلمي.');
+  const { title } = getProjectMetadata(project, locale);
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/${locale}/work/${project.slug}`,
+      languages: languageAlternates(project.slug),
+    },
+    openGraph: {
+      type: 'article',
+      title: `${title} | ${locale === 'en' ? 'Abdullah Helmy' : 'عبدالله حلمي'}`,
+      description,
+      locale: locale === 'en' ? 'en_US' : 'ar_EG',
+      images: project.image_url ? [project.image_url] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | ${locale === 'en' ? 'Abdullah Helmy' : 'عبدالله حلمي'}`,
+      description,
+      images: project.image_url ? [project.image_url] : undefined,
+    },
+  };
 }
 
 export default async function ProjectDetailPage({ params }: Props) {
   const { locale, slug } = await params;
-  let initialProject = null;
-  try {
-    initialProject = await api.getProjectBySlug(slug);
-  } catch {
-    initialProject = null;
+  const initialProject: Project | null = await api.getProjectBySlug(slug);
+
+  if (!initialProject || !initialProject.published) {
+    notFound();
   }
 
   const jsonLd = initialProject
@@ -80,7 +108,7 @@ export default async function ProjectDetailPage({ params }: Props) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <ProjectDetailClient slug={slug} initialProject={initialProject} />
+      <ProjectDetailClient project={initialProject} settings={initialSettings} />
     </>
   );
 }

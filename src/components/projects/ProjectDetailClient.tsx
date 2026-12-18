@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {
@@ -22,47 +21,26 @@ import {
   Briefcase,
   UserCheck
 } from 'lucide-react';
-import { api, initialSettings } from '@/lib/supabase';
+import { initialSettings } from '@/lib/supabase';
 import { Project, SiteSettings } from '@/types';
 import { HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { localizeProject, useLanguage } from '@/lib/i18n';
-import { PageLoading } from '@/components/ui/PageLoading';
 
 interface ProjectDetailClientProps {
-  slug: string;
-  initialProject?: Project | null;
+  project: Project;
+  settings?: SiteSettings;
 }
 
 export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
-  slug,
-  initialProject = null,
+  project: rawProject,
+  settings = initialSettings,
 }) => {
   const router = useRouter();
   const { lang, isEn } = useLanguage();
-  const [rawProject, setRawProject] = useState<Project | null>(initialProject);
-  const [settings, setSettings] = useState<SiteSettings>(initialSettings);
-  const [loading, setLoading] = useState(!initialProject);
   const [showFloatingActions, setShowFloatingActions] = useState(false);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [mainImageLoaded, setMainImageLoaded] = useState(false);
   const [mainImageFailed, setMainImageFailed] = useState(false);
-
-  useEffect(() => {
-    const load = async () => {
-      if (!slug) return;
-      try {
-        const [projectRes, settingsRes] = await Promise.allSettled([
-          api.getProjectBySlug(slug),
-          api.getSettings()
-        ]);
-        if (projectRes.status === 'fulfilled') setRawProject(projectRes.value);
-        if (settingsRes.status === 'fulfilled') setSettings(settingsRes.value);
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, [slug]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -72,11 +50,6 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  useEffect(() => {
-    setMainImageLoaded(false);
-    setMainImageFailed(false);
-  }, [slug, rawProject?.image_url]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -89,32 +62,6 @@ export const ProjectDetailClient: React.FC<ProjectDetailClientProps> = ({
 
   const BackArrow = isEn ? ArrowLeft : ArrowRight;
   const whatsappClean = (settings?.whatsapp_number || '+201559189500').replace(/[^0-9]/g, '');
-
-  if (loading) {
-    return <PageLoading project />;
-  }
-
-  if (!rawProject) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-24 text-center">
-        <h1 className="text-3xl font-bold text-[#173B5D] mb-4">
-          {isEn ? 'Project Not Found' : 'المشروع غير موجود'}
-        </h1>
-        <p className="text-[#687785] mb-8">
-          {isEn
-            ? "Sorry, we couldn't find the requested project."
-            : 'عذراً، لم نتمكن من العثور على المشروع المطلوب.'}
-        </p>
-        <Link
-          href={`/${lang}/work`}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#173B5D] text-white font-medium hover:bg-[#35B5DC]"
-        >
-          <BackArrow size={18} />
-          <span>{isEn ? 'Back to Work' : 'العودة لمعرض الأعمال'}</span>
-        </Link>
-      </div>
-    );
-  }
 
   const project = localizeProject(rawProject, lang);
   const hasLiveUrl = Boolean(project.project_url && project.project_url.trim().length > 0);

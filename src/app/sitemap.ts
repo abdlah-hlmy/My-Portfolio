@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { api } from '@/lib/supabase';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = new URL(
@@ -21,12 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/en/contact`, changeFrequency: 'monthly', priority: 0.85 },
   ];
 
-  let projects: Awaited<ReturnType<typeof api.getProjects>> = [];
-  try {
-    projects = await api.getProjects({ publishedOnly: true });
-  } catch {
-    projects = [];
-  }
+  const projects = await api.getProjects({ publishedOnly: true });
   const projectRoutes: MetadataRoute.Sitemap = (['ar', 'en'] as const).flatMap((locale) =>
     projects.map((project) => ({
       url: `${baseUrl}/${locale}/work/${project.slug}`,

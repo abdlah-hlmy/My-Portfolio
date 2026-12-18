@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Hero } from './Hero';
 import { Stats } from './Stats';
 import { FeaturedProjects } from './FeaturedProjects';
@@ -10,72 +10,20 @@ import { WorkProcess } from './WorkProcess';
 import { FaqSection } from './FaqSection';
 import { SkillsSection } from './SkillsSection';
 import { CodeStorySection } from './CodeStorySection';
-import { api, initialFaqs, initialSettings } from '@/lib/supabase';
+import { initialFaqs, initialSettings } from '@/lib/supabase';
 import { Project, Service, Faq, SiteSettings } from '@/types';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export const HomeClient: React.FC = () => {
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [services, setServices] = useState<Service[]>([]);
-  const [loadingProjects, setLoadingProjects] = useState(true);
-  const [loadingServices, setLoadingServices] = useState(true);
-  const [projectsError, setProjectsError] = useState('');
-  const [servicesError, setServicesError] = useState('');
-  const [faqs, setFaqs] = useState<Faq[]>(initialFaqs);
-  const [settings, setSettings] = useState<SiteSettings>(initialSettings);
+interface HomeClientProps {
+  projects: Project[];
+  services: Service[];
+}
+
+export const HomeClient: React.FC<HomeClientProps> = ({ projects, services }) => {
+  const faqs: Faq[] = initialFaqs;
+  const settings: SiteSettings = initialSettings;
   const pageRef = useRef<HTMLDivElement>(null);
-
-  const loadData = useCallback(async () => {
-    setLoadingProjects(true);
-    setLoadingServices(true);
-    setProjectsError('');
-    setServicesError('');
-
-    try {
-      const [projectsRes, servicesRes, faqsData, settingsData] = await Promise.allSettled([
-        api.getProjects({ publishedOnly: true }),
-        api.getServices({ publishedOnly: true }),
-        api.getFaqs(),
-        api.getSettings()
-      ]);
-
-      if (projectsRes.status === 'fulfilled') {
-        setProjects(projectsRes.value);
-      } else {
-        const msg =
-          projectsRes.reason instanceof Error
-            ? projectsRes.reason.message
-            : 'تعذر تحميل المشاريع من Supabase';
-        console.warn('Supabase projects notice:', msg);
-        setProjectsError(msg);
-      }
-      setLoadingProjects(false);
-
-      if (servicesRes.status === 'fulfilled') {
-        setServices(servicesRes.value);
-      } else {
-        const msg =
-          servicesRes.reason instanceof Error
-            ? servicesRes.reason.message
-            : 'تعذر تحميل الخدمات من Supabase';
-        console.warn('Supabase services notice:', msg);
-        setServicesError(msg);
-      }
-      setLoadingServices(false);
-
-      if (faqsData.status === 'fulfilled') setFaqs(faqsData.value);
-      if (settingsData.status === 'fulfilled') setSettings(settingsData.value);
-    } catch (err) {
-      console.warn(err);
-      setLoadingProjects(false);
-      setLoadingServices(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
 
   useEffect(() => {
     if (!pageRef.current) return;
@@ -173,15 +121,9 @@ export const HomeClient: React.FC = () => {
       <SkillsSection />
       <FeaturedProjects
         projects={projects}
-        loading={loadingProjects}
-        error={projectsError}
-        onRetry={loadData}
       />
       <ServicesSection
         services={services}
-        loading={loadingServices}
-        error={servicesError}
-        onRetry={loadData}
       />
       <WhyWorkWithMe />
       <WorkProcess />

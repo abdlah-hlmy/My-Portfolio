@@ -1,10 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { MessageCircle, Mail, Send, CheckCircle2, AlertCircle, ChevronDown, Check, Search, Github, Linkedin } from 'lucide-react';
-import { api } from '@/lib/supabase';
+import { MessageCircle, Send, CheckCircle2, AlertCircle, ChevronDown, Check, Search } from 'lucide-react';
 import { SiteSettings } from '@/types';
-import { HandDrawnStar, HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { useLanguage } from '@/lib/i18n';
 
 interface CountryOption {
@@ -78,9 +76,12 @@ const PROJECT_TYPES = [
   }
 ];
 
-export const ContactClient: React.FC = () => {
+interface ContactClientProps {
+  settings: SiteSettings;
+}
+
+export const ContactClient: React.FC<ContactClientProps> = ({ settings }) => {
   const { isEn } = useLanguage();
-  const [settings, setSettings] = useState<SiteSettings | null>(null);
   const [selectedProjectId, setSelectedProjectId] = useState<string>('corporate');
   const [formData, setFormData] = useState({
     name: '',
@@ -105,10 +106,6 @@ export const ContactClient: React.FC = () => {
 
   const projectRef = useRef<HTMLDivElement>(null);
   const countryRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    api.getSettings().then(setSettings).catch(() => {});
-  }, []);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -146,11 +143,8 @@ export const ContactClient: React.FC = () => {
   const activeProjectType =
     PROJECT_TYPES.find((p) => p.id === selectedProjectId) || PROJECT_TYPES[0];
 
-  const displayWhatsapp = settings?.whatsapp_number || '+20 1559189500';
+  const displayWhatsapp = settings.whatsapp_number || '+20 1559189500';
   const whatsappClean = displayWhatsapp.replace(/[^0-9]/g, '');
-  const displayEmail = settings?.email || 'abdlahhlmy2@gmail.com';
-  const githubUrl = settings?.github_url || 'https://github.com/abdlah-hlmy';
-  const linkedinUrl = settings?.linkedin_url || 'https://www.linkedin.com/in/abdullah-helmy-640324256';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -231,113 +225,7 @@ export const ContactClient: React.FC = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-12 min-h-[80vh]">
-      {/* Header */}
-      <div className="flex flex-col items-start mb-10">
-        <div className="flex items-center gap-2.5">
-          <HandDrawnStar className="w-6 h-6 text-[#35B5DC]" />
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-[#173B5D]">
-            {isEn ? 'Get in Touch' : 'تواصل معنا'}
-          </h1>
-        </div>
-        <div className="w-36 mt-1 ms-7">
-          <HandDrawnWavyUnderline className="h-3 text-[#4AB8D5]" />
-        </div>
-        <p className="text-[#687785] text-base mt-3 max-w-xl text-start">
-          {isEn
-            ? "Have a real project in mind? Tell me about it and let's start building."
-            : 'عندك فكرة مشروع حقيقي؟ احكيلي عنها وهنبدأ نشتغل عليها فوراً.'}
-        </p>
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Contact Info Sidebar */}
-        <div className="space-y-6">
-          <div className="paper-card p-5 space-y-5 text-start">
-            <h3 className="text-lg font-bold text-[#173B5D]">
-              {isEn ? 'Contact Info' : 'معلومات التواصل'}
-            </h3>
-
-            <div className="space-y-3">
-              <a
-                href={`https://wa.me/${whatsappClean}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-3 p-3.5 rounded-xl bg-[#35B5DC]/10 hover:bg-[#35B5DC]/20 transition-colors group"
-              >
-                <div className="p-2.5 bg-[#35B5DC] text-white rounded-lg shrink-0">
-                  <MessageCircle size={18} />
-                </div>
-                <div>
-                  <span className="block text-[11px] font-bold text-[#687785]">
-                    {isEn ? 'Direct WhatsApp' : 'واتساب مباشر'}
-                  </span>
-                  <span className="text-sm font-bold text-[#173B5D]" dir="ltr">+20 1559189500</span>
-                </div>
-              </a>
-
-              <a
-                href={`mailto:${displayEmail}`}
-                className="flex items-center gap-3 p-3.5 rounded-xl bg-white/70 border border-[#D8E0E3] hover:border-[#35B5DC] transition-colors group"
-              >
-                <div className="p-2.5 bg-[#173B5D] text-white rounded-lg shrink-0">
-                  <Mail size={18} />
-                </div>
-                <div className="min-w-0">
-                  <span className="block text-[11px] font-bold text-[#687785]">
-                    {isEn ? 'Email Address' : 'البريد الإلكتروني'}
-                  </span>
-                  <span className="text-xs font-bold text-[#173B5D] truncate block" dir="ltr">{displayEmail}</span>
-                </div>
-              </a>
-
-              {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/70 border border-[#D8E0E3] hover:border-[#35B5DC] transition-colors group"
-                >
-                  <div className="p-2.5 bg-[#24292F] text-white rounded-lg shrink-0">
-                    <Github size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="block text-[11px] font-bold text-[#687785]">
-                      GitHub
-                    </span>
-                    <span className="text-xs font-bold text-[#173B5D] truncate block" dir="ltr">
-                      github.com/abdlah-hlmy
-                    </span>
-                  </div>
-                </a>
-              )}
-
-              {linkedinUrl && (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3.5 rounded-xl bg-white/70 border border-[#D8E0E3] hover:border-[#35B5DC] transition-colors group"
-                >
-                  <div className="p-2.5 bg-[#0A66C2] text-white rounded-lg shrink-0">
-                    <Linkedin size={18} />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="block text-[11px] font-bold text-[#687785]">
-                      LinkedIn
-                    </span>
-                    <span className="text-xs font-bold text-[#173B5D] truncate block" dir="ltr">
-                      linkedin.com/in/abdullah-helmy
-                    </span>
-                  </div>
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* Contact Form */}
-        <div className="lg:col-span-2">
+    <div className="lg:col-span-2">
           <div className="paper-card p-6 sm:p-8 shadow-xs text-start">
             {success ? (
               <div className="text-center py-8 sm:py-10 space-y-5">
@@ -636,8 +524,6 @@ export const ContactClient: React.FC = () => {
               </form>
             )}
           </div>
-        </div>
-      </div>
     </div>
   );
 };

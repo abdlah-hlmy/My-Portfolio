@@ -1,39 +1,23 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
-import { api } from '@/lib/supabase';
 import { Project } from '@/types';
 import { HandDrawnStar, HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { localizeProject, useLanguage } from '@/lib/i18n';
 import { ProjectCardImage } from '@/components/projects/ProjectCardImage';
 
-export const WorkClient: React.FC = () => {
+interface WorkClientProps {
+  projects: Project[];
+}
+
+export const WorkClient: React.FC<WorkClientProps> = ({ projects }) => {
   const { lang, isEn } = useLanguage();
-  const [rawProjects, setRawProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [errorMsg, setErrorMsg] = useState<string>('');
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setLoading(true);
-        setErrorMsg('');
-        const data = await api.getProjects({ publishedOnly: true });
-        setRawProjects(data);
-      } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : 'تعذر تحميل المشاريع');
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
-
-  const localizedProjects = rawProjects.map((p) => localizeProject(p, lang));
+  const localizedProjects = projects.map((p) => localizeProject(p, lang));
   const categories = ['ALL', ...Array.from(new Set(localizedProjects.map((p) => p.category)))];
 
   const activeCategory = categories.includes(selectedCategory) ? selectedCategory : 'ALL';
@@ -101,27 +85,7 @@ export const WorkClient: React.FC = () => {
       </div>
 
       {/* Projects Grid */}
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[1, 2, 3].map((item) => (
-            <div key={item} className="paper-card overflow-hidden flex flex-col animate-pulse">
-              <div className="aspect-[16/9] w-full bg-[#E6ECEF]" />
-              <div className="p-5 space-y-3">
-                <div className="h-4 w-3/4 bg-[#E6ECEF] rounded" />
-                <div className="h-3 w-full bg-[#EEF3F6] rounded" />
-                <div className="h-3 w-2/3 bg-[#EEF3F6] rounded" />
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : errorMsg ? (
-        <div className="text-center py-14 paper-card p-8 space-y-2">
-          <p className="text-lg font-bold text-[#173B5D]">
-            {isEn ? 'Could not load projects' : 'تعذر تحميل المشاريع حالياً'}
-          </p>
-          <p className="text-[#687785] text-sm">{errorMsg}</p>
-        </div>
-      ) : filtered.length === 0 ? (
+      {filtered.length === 0 ? (
         <div className="text-center py-16 paper-card p-8">
           <p className="text-lg font-bold text-[#173B5D] mb-2">
             {isEn ? 'No matching projects found' : 'لا توجد مشاريع مطابقة'}

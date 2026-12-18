@@ -10,39 +10,39 @@ export const SkillsSection: React.FC = () => {
 
   const groups = isEn
     ? [
-        {
-          title: 'Frontend & UI',
-          icon: Code2,
-          skills: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML & CSS', 'Tailwind CSS', 'Responsive design'],
-        },
-        {
-          title: 'Data & integrations',
-          icon: Database,
-          skills: ['Supabase', 'PostgreSQL', 'REST APIs', 'Authentication', 'Database workflows'],
-        },
-        {
-          title: 'Tools & workflow',
-          icon: Workflow,
-          skills: ['GSAP', 'Git & GitHub', 'SEO basics', 'Web performance', 'Deployment'],
-        },
-      ]
+      {
+        title: 'Frontend & UI',
+        icon: Code2,
+        skills: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML & CSS', 'Tailwind CSS', 'Responsive design'],
+      },
+      {
+        title: 'Data & integrations',
+        icon: Database,
+        skills: ['Supabase', 'PostgreSQL', 'REST APIs', 'Authentication', 'Database workflows'],
+      },
+      {
+        title: 'Tools & workflow',
+        icon: Workflow,
+        skills: ['GSAP', 'Git & GitHub', 'SEO basics', 'Web performance', 'Deployment'],
+      },
+    ]
     : [
-        {
-          title: 'الـ Frontend وتطوير الواجهات',
-          icon: Code2,
-          skills: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML وCSS', 'Tailwind CSS', 'Responsive UI'],
-        },
-        {
-          title: 'البيانات والـ Backend',
-          icon: Database,
-          skills: ['Supabase', 'PostgreSQL', 'REST APIs', 'Authentication', 'Database Management'],
-        },
-        {
-          title: 'الأدوات وطريقة الشغل',
-          icon: Workflow,
-          skills: ['GSAP', 'Git وGitHub', 'SEO', 'Performance', 'Deployment'],
-        },
-      ];
+      {
+        title: 'الـ Frontend وتطوير الواجهات',
+        icon: Code2,
+        skills: ['React', 'Next.js', 'JavaScript', 'TypeScript', 'HTML وCSS', 'Tailwind CSS', 'Responsive UI'],
+      },
+      {
+        title: 'البيانات والـ Backend',
+        icon: Database,
+        skills: ['Supabase', 'PostgreSQL', 'REST APIs', 'Authentication', 'Database Management'],
+      },
+      {
+        title: 'الأدوات وطريقة الشغل',
+        icon: Workflow,
+        skills: ['GSAP', 'Git وGitHub', 'SEO', 'Performance', 'Deployment'],
+      },
+    ];
 
   return (
     <section aria-labelledby="skills-heading" className="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 py-8 relative z-10">
@@ -96,12 +96,12 @@ export const SkillsSection: React.FC = () => {
           </span>
           <div>
             <h3 className="font-bold text-[#173B5D]">
-              {isEn ? 'Good English' : 'الإنجليزي'}
+              {isEn ? 'English (B1)' : 'الإنجليزي (B1)'}
             </h3>
             <p className="mt-1 text-sm leading-relaxed text-[#687785]">
               {isEn
-                ? 'Comfortable reading documentation and communicating in English.'
-                : 'مستواي كويس، وبستخدمه في قراءة الـ documentation والتواصل.'}
+                ? 'I read technical documentation, understand project requirements, and communicate clearly. Still improving it.'
+                : 'بقرا الـ documentation وبفهم المطلوب في المشروع، وبتواصل بشكل واضح. ولسه بحسّن فيه.'}
             </p>
           </div>
         </article>

@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Building2, Megaphone, ShoppingBag, Wrench, Clapperboard, LayoutDashboard, CheckCircle2, ArrowLeft, ArrowRight, MessageCircle } from 'lucide-react';
-import { api, initialSettings } from '@/lib/supabase';
+import { initialSettings } from '@/lib/supabase';
 import { Service, SiteSettings } from '@/types';
 import { HandDrawnStar, HandDrawnWavyUnderline } from '@/components/ui/HandDrawn';
 import { localizeService, useLanguage } from '@/lib/i18n';
@@ -16,32 +16,16 @@ const iconMap: Record<string, React.ElementType> = {
   LayoutDashboard
 };
 
-export const ServicesClient: React.FC = () => {
-  const { lang, isEn } = useLanguage();
-  const [rawServices, setRawServices] = useState<Service[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [errorMsg, setErrorMsg] = useState<string>('');
-  const [settings, setSettings] = useState<SiteSettings>(initialSettings);
+interface ServicesClientProps {
+  services: Service[];
+  settings?: SiteSettings;
+}
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        setLoading(true);
-        setErrorMsg('');
-        const [servicesData, settingsData] = await Promise.all([
-          api.getServices({ publishedOnly: true }),
-          api.getSettings()
-        ]);
-        setRawServices(servicesData);
-        setSettings(settingsData);
-      } catch (err) {
-        setErrorMsg(err instanceof Error ? err.message : 'تعذر تحميل الخدمات');
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
+export const ServicesClient: React.FC<ServicesClientProps> = ({
+  services: rawServices,
+  settings = initialSettings,
+}) => {
+  const { lang, isEn } = useLanguage();
 
   const services = rawServices.map((s) => localizeService(s, lang));
   const ForwardArrow = isEn ? ArrowRight : ArrowLeft;
@@ -75,28 +59,7 @@ export const ServicesClient: React.FC = () => {
         </p>
       </div>
 
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[1, 2, 3, 4].map((item) => (
-            <div key={item} className="paper-card p-6 space-y-4 animate-pulse">
-              <div className="flex items-center justify-between">
-                <div className="w-8 h-8 rounded-lg bg-[#E6ECEF]" />
-                <div className="h-3 w-28 rounded bg-[#EEF3F6]" />
-              </div>
-              <div className="h-5 w-48 rounded bg-[#E6ECEF]" />
-              <div className="h-12 w-full rounded bg-[#EEF3F6]" />
-              <div className="h-10 w-full rounded-xl bg-[#E6ECEF]" />
-            </div>
-          ))}
-        </div>
-      ) : errorMsg ? (
-        <div className="paper-card p-8 text-center space-y-2">
-          <p className="text-lg font-bold text-[#173B5D]">
-            {isEn ? 'Could not load services' : 'تعذر تحميل الخدمات حالياً'}
-          </p>
-          <p className="text-sm text-[#687785]">{errorMsg}</p>
-        </div>
-      ) : services.length === 0 ? (
+      {services.length === 0 ? (
         <div className="paper-card p-8 text-center text-sm text-[#687785]">
           {isEn ? 'No services available right now.' : 'لا توجد خدمات متاحة حالياً.'}
         </div>
